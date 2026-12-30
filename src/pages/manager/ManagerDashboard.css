@@ -31,15 +31,15 @@
 ========================================================= */
 
 .manager-welcome-banner {
-  background: linear-gradient(135deg, #0a0f1d 0%, #0f172a 45%, #1e293b 100%);
-  border-radius: 20px;
-  padding: 34px 40px;
-  color: #ffffff;
+  background: #14213D;
+  border-radius: 18px;
+  padding: 32px 36px;
+  color: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 24px;
-  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+  box-shadow: var(--phoenix-shadow-md);
 }
 
 .banner-content {

@@ -1,89 +1,104 @@
 /* =========================================================
    PHOENIX SOLUTIONS — UNIFIED DESIGN SYSTEM
-   Premium Futuristic Theme:
-   Deep Navy / Near Black background (#030712 / #070d1e)
-   Primary: Electric Blue (#0066ff / #2563eb)
-   Secondary: Metallic Silver (#e2e8f0 / #94a3b8)
-   Accent: Royal Gold (#f59e0b / #fbbf24)
-   Highlights: Cyan Glow (#00d4ff / #38bdf8)
+   Enterprise Light Theme Design Tokens + Public Brand Compatibility
 ========================================================= */
 
 @import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap");
 
 :root {
-  /* Futuristic Dark Foundation */
+  /* =========================================================
+     PHOENIX ENTERPRISE PORTAL — LIGHT THEME DESIGN TOKENS
+     High-contrast, WCAG AA compliant, crystal-clear readability
+  ========================================================= */
+  --phoenix-bg: #F4F7FB;
+  --phoenix-surface: #FFFFFF;
+  --phoenix-sidebar-bg: #FFFFFF;
+  --phoenix-header-bg: #FFFFFF;
+  --phoenix-card-bg: #FFFFFF;
+  --phoenix-navy: #14213D;
+  --phoenix-navy-950: #14213D;
+  --phoenix-navy-900: #1E293B;
+  --phoenix-navy-800: #334155;
+  --phoenix-primary: #2563EB;
+  --phoenix-primary-hover: #1D4ED8;
+  --phoenix-primary-glow: rgba(37, 99, 235, 0.16);
+  --phoenix-hover-blue: #EFF6FF;
+  --phoenix-accent-cyan: #0284C7;
+  --phoenix-heading: #172033;
+  --phoenix-text: #172033;
+  --phoenix-body: #334155;
+  --phoenix-text-secondary: #64748B;
+  --phoenix-text-muted: #64748B;
+  --phoenix-border: #E2E8F0;
+  --phoenix-border-subtle: #EDF2F7;
+
+  /* Semantic Status Colors */
+  --phoenix-success: #16A34A;
+  --phoenix-success-bg: #F0FDF4;
+  --phoenix-success-border: #BBF7D0;
+  --phoenix-warning: #D97706;
+  --phoenix-warning-bg: #FFFBEB;
+  --phoenix-warning-border: #FDE68A;
+  --phoenix-danger: #DC2626;
+  --phoenix-danger-bg: #FEF2F2;
+  --phoenix-danger-border: #FECACA;
+  --phoenix-info: #2563EB;
+  --phoenix-info-bg: #EFF6FF;
+  --phoenix-info-border: #BFDBFE;
+  --phoenix-purple: #7C3AED;
+  --phoenix-purple-bg: #F5F3FF;
+  --phoenix-purple-border: #DDD6FE;
+
+  /* Enterprise Elevation Shadows */
+  --phoenix-shadow-sm: 0 1px 3px rgba(20, 33, 61, 0.05), 0 1px 2px rgba(20, 33, 61, 0.03);
+  --phoenix-shadow-md: 0 4px 16px rgba(20, 33, 61, 0.06);
+  --phoenix-shadow-lg: 0 10px 28px rgba(20, 33, 61, 0.08);
+
+  /* Fonts */
+  --font-brand: "Cinzel", Georgia, serif;
+  --font-heading: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Space Grotesk", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 16px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Public Homepage / Auth Brand Compatibility Tokens */
   --bg-deep: #030712;
   --bg-navy: #070d1e;
   --bg-surface: #0c162d;
   --bg-card: rgba(13, 23, 48, 0.75);
   --bg-glass: rgba(15, 27, 56, 0.65);
   --bg-glass-elevated: rgba(20, 35, 71, 0.82);
-
-  /* Primary Electric Blue */
-  --color-primary: #0066ff;
+  --color-primary: #2563EB;
   --color-primary-light: #38bdf8;
-  --color-primary-glow: rgba(0, 102, 255, 0.35);
-
-  /* Cyan Highlight Glow */
+  --color-primary-glow: rgba(37, 99, 235, 0.35);
   --color-cyan: #00d4ff;
   --color-cyan-glow: rgba(0, 212, 255, 0.4);
-
-  /* Metallic Silver & Muted */
   --color-silver: #e2e8f0;
   --color-silver-muted: #94a3b8;
   --color-silver-dim: #64748b;
-
-  /* Royal Gold Accent */
   --color-gold: #f59e0b;
   --color-gold-light: #fbbf24;
   --color-gold-glow: rgba(245, 158, 11, 0.35);
-
-  /* Borders */
   --border-glass: rgba(255, 255, 255, 0.08);
   --border-glow-blue: rgba(0, 212, 255, 0.28);
   --border-glow-gold: rgba(245, 158, 11, 0.35);
-
-  /* Functional */
-  --success: #10b981;
-  --warning: #f59e0b;
-  --danger: #ef4444;
-
-  /* Fonts */
-  --font-brand: "Cinzel", Georgia, serif;
-  --font-heading: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "Space Grotesk", monospace, sans-serif;
-
-  /* Radii */
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
-  --radius-full: 9999px;
-
-  /* Shadows */
+  --success: #16A34A;
+  --warning: #D97706;
+  --danger: #DC2626;
   --shadow-glass: 0 16px 40px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
   --shadow-neon-blue: 0 0 25px rgba(0, 212, 255, 0.35);
   --shadow-neon-gold: 0 0 25px rgba(245, 158, 11, 0.35);
 
-  /* Legacy variables compatibility */
-  --phoenix-navy-950: var(--bg-deep);
-  --phoenix-navy-900: var(--bg-navy);
-  --phoenix-navy-800: var(--bg-surface);
-  --phoenix-primary: var(--color-primary);
-  --phoenix-primary-glow: var(--color-primary-glow);
-  --phoenix-accent-cyan: var(--color-cyan);
-  --phoenix-bg: #060b18;
-  --phoenix-surface: #0d1730;
-  --phoenix-text: #f8fafc;
-  --phoenix-text-secondary: #94a3b8;
-  --phoenix-text-muted: #64748b;
-  --phoenix-border: rgba(255, 255, 255, 0.08);
-  --phoenix-border-subtle: rgba(255, 255, 255, 0.05);
-
   font-family: var(--font-body);
-  color: var(--color-silver);
-  background-color: var(--bg-deep);
+  color: var(--phoenix-body);
+  background-color: var(--phoenix-bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -108,35 +123,36 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--bg-deep);
-  color: var(--color-silver);
-  line-height: 1.6;
+  background-color: var(--phoenix-bg);
+  color: var(--phoenix-body);
+  font-family: var(--font-body);
+  line-height: 1.55;
   overflow-x: hidden;
 }
 
-/* Custom Scrollbar */
+/* Custom Clean Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #030712;
+  background: #F1F5F9;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(0, 212, 255, 0.25);
-  border-radius: 4px;
+  background: #CBD5E1;
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 212, 255, 0.5);
+  background: #94A3B8;
 }
 
 /* Accessible Focus States */
 :focus-visible {
-  outline: 2px solid var(--color-cyan);
-  outline-offset: 3px;
+  outline: 2px solid var(--phoenix-primary);
+  outline-offset: 2px;
 }
 
 /* Standard Touch Targets */
@@ -146,64 +162,73 @@ button, a, input, select, textarea {
 
 /* =========================================================
    UNIVERSAL FORM & INPUT VISIBILITY SYSTEM
-   Fixes input text visibility across the entire website:
-   - Typed characters clearly visible with high contrast #111827
-   - Crisp white background #ffffff for readable typography
-   - Blue caret cursor #2563eb
-   - Legible placeholders, focus states and autofill overrides
+   High-contrast dark text on crisp white backgrounds
 ========================================================= */
 
 input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]),
 textarea,
 select {
-  color: #111827 !important;
-  background-color: #ffffff !important;
-  caret-color: #2563eb !important;
-  font-family: inherit;
+  color: #172033;
+  background-color: #FFFFFF;
+  caret-color: #2563EB;
+  font-family: var(--font-body);
   font-size: 14px;
-  border: 1px solid #d1d5db;
+  border: 1px solid #CBD5E1;
   border-radius: var(--radius-sm);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
 }
 
 /* Input Placeholders */
 input::placeholder,
 textarea::placeholder {
-  color: #6b7280 !important;
-  opacity: 1 !important;
+  color: #64748B;
+  opacity: 1;
 }
 
-/* Form Labels */
+/* Form Labels — Crisp Dark Slate for Light Enterprise Theme */
 label {
-  color: #e5e7eb !important;
-  font-weight: 600 !important;
-  font-size: 14px !important;
+  color: #334155;
+  font-weight: 600;
+  font-size: 13px;
   display: inline-block;
   margin-bottom: 6px;
+}
+
+/* Preserve legible light labels inside dark public homepage & auth panels */
+.phoenix-homepage label,
+.login-page label,
+.phoenix-ai-modal label {
+  color: #E2E8F0;
 }
 
 /* Required Indicator Visibility */
 label .required,
 label span.required,
-.form-req-star {
-  color: #f59e0b !important;
+.form-req-star,
+.req-star {
+  color: #DC2626;
   font-weight: 700;
   margin-left: 2px;
+}
+
+.phoenix-homepage .form-req-star,
+.phoenix-homepage label .required {
+  color: #F59E0B;
 }
 
 /* Focus and Active States */
 input:not([type="checkbox"]):not([type="radio"]):focus,
 textarea:focus,
 select:focus {
-  outline: none !important;
-  border-color: #00c8ff !important;
-  box-shadow: 0 0 0 3px rgba(0, 200, 255, 0.18) !important;
+  outline: none;
+  border-color: #2563EB;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
 }
 
 /* Dropdown Options */
 select option {
-  color: #111827 !important;
-  background-color: #ffffff !important;
+  color: #172033;
+  background-color: #FFFFFF;
   padding: 8px;
 }
 
@@ -213,10 +238,10 @@ input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
 textarea:-webkit-autofill,
 select:-webkit-autofill {
-  -webkit-text-fill-color: #111827 !important;
-  caret-color: #2563eb !important;
+  -webkit-text-fill-color: #172033 !important;
+  caret-color: #2563EB !important;
   transition: background-color 9999s ease-in-out 0s !important;
-  box-shadow: 0 0 0 1000px #ffffff inset !important;
+  box-shadow: 0 0 0 1000px #FFFFFF inset !important;
 }
 
 img {

@@ -1,8 +1,8 @@
 .admin-tasks-page {
   min-height: 100vh;
-  background: #f6f7fb;
-  padding: 32px;
-  color: #111827;
+  background: var(--phoenix-bg, #F4F7FB);
+  padding: 28px 0;
+  color: #172033;
 }
 
 .admin-tasks-header {
@@ -433,53 +433,56 @@
 
 
 /* ===================================================
-   TASK CONTROLS & RED DELETE BUTTON
+   TASK CONTROLS & RED DELETE BUTTON — LIGHT THEME
    =================================================== */
 
 .tasks-summary-bar {
   display: flex;
-  gap: 16px;
+  gap: 14px;
   flex-wrap: wrap;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
 .summary-pill {
   flex: 1;
   min-width: 140px;
-  background: rgba(15, 23, 42, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-  padding: 14px 18px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 16px 18px;
   display: flex;
   flex-direction: column;
   gap: 4px;
+  box-shadow: var(--phoenix-shadow-sm);
 }
 
 .summary-pill span {
   font-size: 11px;
-  color: #94a3b8;
+  font-weight: 700;
+  color: #64748B;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.05em;
 }
 
 .summary-pill strong {
-  font-size: 22px;
-  color: #f8fafc;
+  font-size: 26px;
+  font-weight: 800;
+  color: #172033;
 }
 
 .tasks-filter-bar {
   display: flex;
   gap: 12px;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
   flex-wrap: wrap;
 }
 
 .tasks-search-input {
   flex: 2;
-  min-width: 250px;
-  background: #ffffff !important;
-  color: #111827 !important;
-  border: 1px solid rgba(0, 217, 255, 0.25);
+  min-width: 240px;
+  background: #FFFFFF;
+  color: #172033;
+  border: 1px solid #CBD5E1;
   border-radius: 10px;
   padding: 10px 14px;
   font-size: 14px;
@@ -488,34 +491,47 @@
 .tasks-filter-select {
   flex: 1;
   min-width: 160px;
-  background: #ffffff !important;
-  color: #111827 !important;
-  border: 1px solid rgba(0, 217, 255, 0.25);
+  background: #FFFFFF;
+  color: #172033;
+  border: 1px solid #CBD5E1;
   border-radius: 10px;
   padding: 10px 12px;
-  font-size: 13px;
+  font-size: 13.5px;
+}
+
+.create-task-button {
+  border: none;
+  border-radius: 10px;
+  padding: 11px 18px;
+  background: #2563EB;
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.create-task-button:hover {
+  background: #1D4ED8;
 }
 
 .delete-task-button-red {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(239, 68, 68, 0.12);
-  border: 1px solid rgba(239, 68, 68, 0.45);
-  color: #f87171;
-  padding: 8px 16px;
-  border-radius: 8px;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: #DC2626;
+  padding: 9px 16px;
+  border-radius: 9px;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.16s ease;
   align-self: flex-end;
 }
 
 .delete-task-button-red:hover {
-  background: #dc2626;
-  color: #ffffff;
-  border-color: #dc2626;
-  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
-  transform: translateY(-1px);
+  background: #DC2626;
+  color: #FFFFFF;
+  border-color: #DC2626;
 }

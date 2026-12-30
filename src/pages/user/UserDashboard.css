@@ -1,12 +1,13 @@
 /* =====================================================
-   CUSTOMER PAYMENT PORTAL CSS
-   Colors: #030914, #071426, #00D9FF, #1769FF, #FFC928
+   CUSTOMER PAYMENT PORTAL — ENTERPRISE LIGHT THEME
+   #F4F7FB page, #FFFFFF cards, #14213D navy, #2563EB blue
 ===================================================== */
 
 .customer-portal-page {
-  padding: 32px;
+  padding: 28px 0;
   max-width: 1300px;
   margin: 0 auto;
+  font-family: var(--font-body, "Inter", sans-serif);
 }
 
 .portal-header-row {
@@ -14,15 +15,15 @@
   justify-content: space-between;
   align-items: flex-start;
   gap: 20px;
-  margin-bottom: 26px;
+  margin-bottom: 24px;
   flex-wrap: wrap;
 }
 
 .portal-badge {
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 2px;
-  color: #00d9ff;
+  letter-spacing: 0.1em;
+  color: #2563EB;
   text-transform: uppercase;
 }
 
@@ -30,14 +31,14 @@
   margin: 6px 0;
   font-size: 28px;
   font-weight: 800;
-  color: #ffffff;
-  letter-spacing: -0.5px;
+  color: #172033;
+  letter-spacing: -0.02em;
 }
 
 .portal-header-row p {
   margin: 0;
   font-size: 14px;
-  color: #a9b7ca;
+  color: #64748B;
 }
 
 .project-selector-wrap {
@@ -49,17 +50,17 @@
 .project-selector-wrap label {
   font-size: 12px;
   font-weight: 600;
-  color: #8da2be;
+  color: #334155;
 }
 
 .project-selector-wrap select {
-  background: #ffffff !important;
-  color: #111827 !important;
-  border: 1px solid #00d9ff;
-  border-radius: 8px;
+  background: #FFFFFF;
+  color: #172033;
+  border: 1px solid #CBD5E1;
+  border-radius: 9px;
   padding: 9px 14px;
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 13.5px;
+  font-weight: 600;
   outline: none;
 }
 
@@ -68,103 +69,106 @@
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 14px;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
 .metric-card {
-  background: rgba(7, 20, 38, 0.75);
-  border: 1px solid rgba(0, 217, 255, 0.16);
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
   border-radius: 14px;
   padding: 16px;
   display: flex;
   flex-direction: column;
+  box-shadow: var(--phoenix-shadow-sm);
 }
 
 .metric-card span {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
-  color: #8da2be;
+  color: #64748B;
   text-transform: uppercase;
-  margin-bottom: 4px;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
 }
 
 .metric-card strong {
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 800;
-  color: #ffffff;
+  color: #172033;
   margin-bottom: 4px;
 }
 
 .metric-card small {
-  font-size: 10px;
-  color: #64748b;
+  font-size: 11px;
+  color: #64748B;
 }
 
-.val-cyan { color: #00d9ff !important; }
-.val-green { color: #22c55e !important; }
-.val-gold { color: #ffc928 !important; }
+.val-cyan { color: #2563EB !important; }
+.val-green { color: #16A34A !important; }
+.val-gold { color: #D97706 !important; }
 
 /* Payment Progress Bar */
 .payment-progress-card {
-  background: rgba(7, 20, 38, 0.7);
-  border: 1px solid rgba(0, 217, 255, 0.12);
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
   border-radius: 14px;
   padding: 16px 20px;
-  margin-bottom: 26px;
+  margin-bottom: 24px;
+  box-shadow: var(--phoenix-shadow-sm);
 }
 
 .progress-info-row {
   display: flex;
   justify-content: space-between;
   font-size: 13px;
-  color: #cbd5e1;
+  color: #334155;
   margin-bottom: 8px;
 }
 
 .progress-info-row strong {
-  color: #00d9ff;
+  color: #2563EB;
 }
 
 .progress-track {
   width: 100%;
-  height: 8px;
-  background: rgba(3, 9, 20, 0.8);
-  border-radius: 4px;
+  height: 9px;
+  background: #E2E8F0;
+  border-radius: 999px;
   overflow: hidden;
 }
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #00d9ff 0%, #1769ff 50%, #22c55e 100%);
-  border-radius: 4px;
+  background: linear-gradient(90deg, #2563EB 0%, #16A34A 100%);
+  border-radius: 999px;
   transition: width 0.4s ease;
 }
 
 /* Tabs */
 .portal-tabs-bar {
   display: flex;
-  gap: 12px;
-  margin-bottom: 24px;
+  gap: 10px;
+  margin-bottom: 22px;
   flex-wrap: wrap;
 }
 
 .tab-btn {
   padding: 10px 18px;
-  background: rgba(7, 20, 38, 0.8);
-  border: 1px solid rgba(0, 217, 255, 0.2);
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
   border-radius: 10px;
-  color: #a9b7ca;
-  font-size: 13px;
-  font-weight: 700;
+  color: #334155;
+  font-size: 13.5px;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.16s ease;
 }
 
 .tab-btn:hover,
 .tab-btn.active {
-  background: rgba(0, 217, 255, 0.15);
-  border-color: #00d9ff;
-  color: #00d9ff;
+  background: #EFF6FF;
+  border-color: #2563EB;
+  color: #2563EB;
 }
 
 /* QR Code Payment Tab */
@@ -175,37 +179,39 @@
 }
 
 .qr-pay-card {
-  background: rgba(7, 20, 38, 0.75);
-  border: 1px solid rgba(0, 217, 255, 0.18);
-  border-radius: 20px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 18px;
   padding: 28px;
+  box-shadow: var(--phoenix-shadow-sm);
 }
 
 .pay-card-header {
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
 .pay-card-header h2 {
   margin: 0 0 4px;
-  font-size: 22px;
-  color: #ffffff;
+  font-size: 21px;
+  font-weight: 700;
+  color: #172033;
 }
 
 .pay-card-header p {
   margin: 0;
-  font-size: 13px;
-  color: #a9b7ca;
+  font-size: 13.5px;
+  color: #64748B;
 }
 
 .qr-payment-split {
   display: grid;
   grid-template-columns: 340px 1fr;
-  gap: 32px;
+  gap: 28px;
 }
 
 .qr-box {
-  background: rgba(3, 9, 20, 0.7);
-  border: 1px solid rgba(0, 217, 255, 0.15);
+  background: #F4F7FB;
+  border: 1px solid #E2E8F0;
   border-radius: 16px;
   padding: 22px;
   display: flex;
@@ -214,10 +220,11 @@
 }
 
 .qr-white-frame {
-  background: #ffffff;
+  background: #FFFFFF;
   padding: 14px;
   border-radius: 14px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border: 1px solid #E2E8F0;
+  box-shadow: var(--phoenix-shadow-md);
 }
 
 .qr-code-img {
@@ -228,7 +235,7 @@
 
 .qr-details-strip {
   width: 100%;
-  margin-top: 18px;
+  margin-top: 16px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -236,14 +243,16 @@
 }
 
 .payee-lbl {
-  font-size: 10px;
-  color: #8da2be;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #64748B;
   text-transform: uppercase;
 }
 
 .payee-name {
-  font-size: 16px;
-  color: #ffffff;
+  font-size: 17px;
+  font-weight: 700;
+  color: #172033;
 }
 
 .upi-copy-row {
@@ -251,59 +260,94 @@
   align-items: center;
   gap: 8px;
   margin-top: 6px;
-  background: rgba(7, 20, 38, 0.9);
-  border: 1px solid rgba(0, 217, 255, 0.25);
+  background: #FFFFFF;
+  border: 1px solid #BFDBFE;
   padding: 6px 12px;
-  border-radius: 20px;
+  border-radius: 999px;
 }
 
 .upi-copy-row code {
-  color: #00d9ff;
-  font-size: 12px;
-  font-family: monospace;
+  color: #2563EB;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 .copy-btn {
-  padding: 4px 8px;
-  background: #00d9ff;
-  color: #030914;
+  padding: 4px 10px;
+  background: #2563EB;
+  color: #FFFFFF;
   border: none;
-  border-radius: 6px;
+  border-radius: 999px;
   font-size: 11px;
   font-weight: 700;
   cursor: pointer;
 }
 
+.qr-action-buttons-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin-top: 12px;
+}
+
 .open-upi-btn {
   display: block;
-  margin-top: 14px;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  padding: 11px;
+  background: #2563EB;
+  color: #FFFFFF;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.open-upi-btn:hover {
+  background: #1D4ED8;
+}
+
+.download-qr-btn {
+  display: block;
   width: 100%;
   box-sizing: border-box;
   text-align: center;
   padding: 10px;
-  background: linear-gradient(135deg, #00d9ff 0%, #1769ff 100%);
-  color: #030914;
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: 700;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  color: #14213D;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 600;
   text-decoration: none;
+  transition: all 0.16s ease;
+}
+
+.download-qr-btn:hover {
+  background: #EFF6FF;
+  border-color: #2563EB;
+  color: #2563EB;
 }
 
 .qr-instruction-box {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
 }
 
 .qr-instruction-box h3 {
   margin: 0;
   font-size: 16px;
-  color: #ffffff;
+  font-weight: 700;
+  color: #172033;
 }
 
 .breakdown-list {
-  background: rgba(3, 9, 20, 0.6);
-  border: 1px solid rgba(0, 217, 255, 0.1);
+  background: #F4F7FB;
+  border: 1px solid #E2E8F0;
   border-radius: 12px;
   padding: 16px;
   display: flex;
@@ -314,32 +358,36 @@
 .breakdown-item {
   display: flex;
   justify-content: space-between;
-  font-size: 13px;
-  color: #cbd5e1;
+  font-size: 13.5px;
+  color: #334155;
 }
 
 .breakdown-item.highlight-row {
-  border-top: 1px solid rgba(0, 217, 255, 0.15);
-  padding-top: 8px;
+  border-top: 1px solid #CBD5E1;
+  padding-top: 10px;
   margin-top: 4px;
+  font-weight: 700;
+  color: #172033;
 }
 
 .gold-amt {
-  color: #ffc928;
-  font-size: 16px;
+  color: #D97706;
+  font-size: 17px;
+  font-weight: 800;
 }
 
 .steps-card {
-  background: rgba(7, 20, 38, 0.9);
-  border: 1px solid rgba(255, 201, 40, 0.2);
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
   border-radius: 12px;
   padding: 18px;
 }
 
 .steps-card h4 {
   margin: 0 0 10px;
-  font-size: 13px;
-  color: #ffc928;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #14213D;
 }
 
 .steps-card ol {
@@ -348,36 +396,36 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 12px;
-  color: #cbd5e1;
+  font-size: 13px;
+  color: #334155;
   line-height: 1.5;
 }
 
 .goto-upload-btn {
   padding: 12px 20px;
-  background: rgba(0, 217, 255, 0.12);
-  border: 1px solid #00d9ff;
+  background: #14213D;
+  border: none;
   border-radius: 10px;
-  color: #00d9ff;
-  font-size: 13px;
-  font-weight: 700;
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.18s ease;
 }
 
 .goto-upload-btn:hover {
-  background: #00d9ff;
-  color: #030914;
+  background: #2563EB;
 }
 
 /* Upload Proof Tab */
 .upload-proof-card,
 .history-card,
 .receipts-card {
-  background: rgba(7, 20, 38, 0.75);
-  border: 1px solid rgba(0, 217, 255, 0.18);
-  border-radius: 20px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 18px;
   padding: 28px;
+  box-shadow: var(--phoenix-shadow-sm);
 }
 
 .upload-card-header,
@@ -392,27 +440,28 @@
 .card-top h2 {
   margin: 0 0 4px;
   font-size: 20px;
-  color: #ffffff;
+  font-weight: 700;
+  color: #172033;
 }
 
 .proof-alert {
   padding: 12px 16px;
-  border-radius: 8px;
+  border-radius: 10px;
   margin-bottom: 18px;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 600;
 }
 
 .proof-alert.success {
-  background: rgba(34, 197, 94, 0.15);
-  border: 1px solid #22c55e;
-  color: #4ade80;
+  background: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  color: #15803D;
 }
 
 .proof-alert.error {
-  background: rgba(239, 68, 68, 0.15);
-  border: 1px solid #ef4444;
-  color: #f87171;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: #DC2626;
 }
 
 .proof-submission-form {
@@ -434,36 +483,36 @@
 }
 
 .form-group label {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
-  color: #cbd5e1;
+  color: #334155;
 }
 
 .req-star {
-  color: #ffc928;
+  color: #DC2626;
 }
 
 .form-group input,
 .form-group select,
 .form-group textarea {
-  background: #ffffff !important;
-  color: #111827 !important;
-  border: 1px solid rgba(0, 217, 255, 0.25);
-  border-radius: 8px;
+  background: #FFFFFF;
+  color: #172033;
+  border: 1px solid #CBD5E1;
+  border-radius: 9px;
   padding: 10px 12px;
-  font-size: 13px;
+  font-size: 14px;
   outline: none;
 }
 
 .field-hint {
-  font-size: 11px;
-  color: #8da2be;
+  font-size: 12px;
+  color: #64748B;
 }
 
 .upload-dropzone {
-  border: 2px dashed rgba(0, 217, 255, 0.35);
-  background: rgba(3, 9, 20, 0.5);
-  border-radius: 12px;
+  border: 2px dashed #93C5FD;
+  background: #F4F7FB;
+  border-radius: 14px;
   padding: 24px;
   text-align: center;
   position: relative;
@@ -476,6 +525,7 @@
   align-items: center;
   gap: 6px;
   cursor: pointer;
+  color: #334155;
 }
 
 .upload-icon {
@@ -500,30 +550,29 @@
 .preview-img {
   max-height: 140px;
   border-radius: 8px;
-  border: 1px solid #00d9ff;
+  border: 1px solid #2563EB;
 }
 
 .preview-ok {
-  font-size: 11px;
-  color: #4ade80;
+  font-size: 12px;
+  color: #16A34A;
   font-weight: 700;
 }
 
 .submit-proof-btn {
   padding: 13px;
-  background: linear-gradient(135deg, #00d9ff 0%, #1769ff 100%);
-  color: #030914;
+  background: #2563EB;
+  color: #FFFFFF;
   border: none;
   border-radius: 10px;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.18s ease;
 }
 
 .submit-proof-btn:hover:not(:disabled) {
-  box-shadow: 0 6px 20px rgba(0, 217, 255, 0.35);
-  transform: translateY(-1px);
+  background: #1D4ED8;
 }
 
 .submit-proof-btn:disabled {
@@ -543,41 +592,43 @@
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
-  color: #8da2be;
-  border-bottom: 1px solid rgba(0, 217, 255, 0.15);
+  color: #64748B;
+  background: #F4F7FB;
+  border-bottom: 1px solid #E2E8F0;
 }
 
 .portal-table td {
   padding: 14px;
-  font-size: 13px;
-  color: #e2e8f0;
-  border-bottom: 1px solid rgba(0, 217, 255, 0.08);
+  font-size: 13.5px;
+  color: #334155;
+  border-bottom: 1px solid #EDF2F7;
 }
 
 .utr-code {
-  font-family: monospace;
-  color: #ffc928;
-  font-size: 11px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #2563EB;
+  font-size: 12px;
   display: block;
 }
 
 .view-link {
-  color: #00d9ff;
+  color: #2563EB;
   text-decoration: underline;
-  font-size: 12px;
+  font-size: 12.5px;
+  font-weight: 600;
 }
 
 .reject-reason-txt {
-  color: #f87171;
-  font-size: 11px;
+  color: #DC2626;
+  font-size: 12px;
   font-weight: 600;
 }
 
 .history-empty {
   text-align: center;
   padding: 60px 20px;
-  color: #8da2be;
-  font-size: 13px;
+  color: #64748B;
+  font-size: 14px;
 }
 
 /* Receipts Tab */
@@ -588,8 +639,8 @@
 }
 
 .client-receipt-card {
-  background: rgba(3, 9, 20, 0.7);
-  border: 1px solid rgba(0, 217, 255, 0.15);
+  background: #F4F7FB;
+  border: 1px solid #E2E8F0;
   border-radius: 14px;
   padding: 20px;
 }
@@ -599,31 +650,32 @@
   justify-content: space-between;
   align-items: flex-start;
   margin-bottom: 14px;
-  border-bottom: 1px solid rgba(0, 217, 255, 0.1);
+  border-bottom: 1px solid #E2E8F0;
   padding-bottom: 10px;
 }
 
 .rcpt-num-badge {
   font-size: 11px;
-  font-family: monospace;
-  color: #ffc928;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #2563EB;
+  font-weight: 700;
   display: block;
 }
 
 .client-receipt-header h3 {
   margin: 2px 0 0;
   font-size: 15px;
-  color: #ffffff;
+  color: #172033;
 }
 
 .rcpt-verified-badge {
-  padding: 3px 8px;
-  background: rgba(34, 197, 94, 0.15);
-  border: 1px solid #22c55e;
-  border-radius: 12px;
-  font-size: 10px;
+  padding: 3px 9px;
+  background: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  border-radius: 999px;
+  font-size: 10.5px;
   font-weight: 700;
-  color: #4ade80;
+  color: #15803D;
 }
 
 .client-receipt-body {
@@ -636,38 +688,67 @@
 .rcpt-line {
   display: flex;
   justify-content: space-between;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .rcpt-line span {
-  color: #8da2be;
+  color: #64748B;
 }
 
 .rcpt-line strong {
-  color: #e2e8f0;
+  color: #172033;
 }
 
 .rcpt-line code {
-  color: #00d9ff;
-  font-family: monospace;
+  color: #2563EB;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 .print-receipt-btn {
   width: 100%;
-  padding: 9px;
-  background: rgba(0, 217, 255, 0.1);
-  border: 1px solid #00d9ff;
-  border-radius: 8px;
-  color: #00d9ff;
-  font-size: 12px;
-  font-weight: 700;
+  padding: 10px;
+  background: #FFFFFF;
+  border: 1px solid #BFDBFE;
+  border-radius: 9px;
+  color: #2563EB;
+  font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.16s ease;
 }
 
 .print-receipt-btn:hover {
-  background: #00d9ff;
-  color: #030914;
+  background: #2563EB;
+  color: #FFFFFF;
+}
+
+/* QR Unavailable alert */
+.qr-unavailable-alert {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 24px;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-radius: 12px;
+  color: #172033;
+}
+
+.unavail-icon {
+  font-size: 32px;
+}
+
+.qr-unavailable-alert strong {
+  display: block;
+  font-size: 16px;
+  color: #DC2626;
+  margin-bottom: 4px;
+}
+
+.qr-unavailable-alert p {
+  margin: 0;
+  font-size: 13.5px;
+  color: #334155;
 }
 
 /* Loading */
@@ -678,14 +759,15 @@
   justify-content: center;
   min-height: 80vh;
   gap: 16px;
-  color: #00d9ff;
+  color: #334155;
+  background: var(--phoenix-bg, #F4F7FB);
 }
 
 .user-loading-spinner {
   width: 44px;
   height: 44px;
-  border: 3px solid rgba(0, 217, 255, 0.2);
-  border-top-color: #00d9ff;
+  border: 4px solid #E2E8F0;
+  border-top-color: #2563EB;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -709,7 +791,7 @@
 
 @media (max-width: 600px) {
   .customer-portal-page {
-    padding: 16px;
+    padding: 16px 0;
   }
   .customer-metrics-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -720,64 +802,4 @@
   .receipt-list-grid {
     grid-template-columns: 1fr;
   }
-}
-
-
-/* QR Unavailable alert */
-.qr-unavailable-alert {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 24px;
-  background: rgba(239, 68, 68, 0.12);
-  border: 1px solid rgba(239, 68, 68, 0.3);
-  border-radius: 12px;
-  color: #ffffff;
-}
-
-.unavail-icon {
-  font-size: 32px;
-}
-
-.qr-unavailable-alert strong {
-  display: block;
-  font-size: 16px;
-  color: #f87171;
-  margin-bottom: 4px;
-}
-
-.qr-unavailable-alert p {
-  margin: 0;
-  font-size: 13px;
-  color: #cbd5e1;
-}
-
-/* Download QR & Open UPI Button Row */
-.qr-action-buttons-row {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  width: 100%;
-  margin-top: 12px;
-}
-
-.download-qr-btn {
-  display: block;
-  width: 100%;
-  box-sizing: border-box;
-  text-align: center;
-  padding: 9px;
-  background: rgba(255, 201, 40, 0.15);
-  border: 1px solid #ffc928;
-  color: #ffc928;
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: all 0.2s ease;
-}
-
-.download-qr-btn:hover {
-  background: #ffc928;
-  color: #030914;
 }

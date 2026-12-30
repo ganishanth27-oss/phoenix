@@ -1,23 +1,23 @@
 /* =====================================================
-   ADMIN INVOICES & RECEIPTS CSS
-   Phoenix Enterprise Theme
+   ADMIN INVOICES & RECEIPTS — LIGHT THEME
 ===================================================== */
 
 .admin-invoices-page {
-  padding: 32px;
+  padding: 28px 0;
   max-width: 1400px;
   margin: 0 auto;
+  font-family: var(--font-body, "Inter", sans-serif);
 }
 
 .invoices-header {
-  margin-bottom: 28px;
+  margin-bottom: 26px;
 }
 
 .invoices-badge {
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 2px;
-  color: #00d9ff;
+  letter-spacing: 0.1em;
+  color: #2563EB;
   text-transform: uppercase;
 }
 
@@ -25,22 +25,23 @@
   margin: 6px 0;
   font-size: 28px;
   font-weight: 800;
-  color: #ffffff;
-  letter-spacing: -0.5px;
+  color: #172033;
+  letter-spacing: -0.02em;
 }
 
 .invoices-header p {
   margin: 0;
   font-size: 14px;
-  color: #a9b7ca;
+  color: #64748B;
 }
 
 .invoices-section-card {
-  background: rgba(7, 20, 38, 0.7);
-  border: 1px solid rgba(0, 217, 255, 0.16);
-  border-radius: 18px;
-  padding: 26px;
-  margin-bottom: 28px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: var(--phoenix-shadow-sm);
 }
 
 .section-title-row {
@@ -48,18 +49,20 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #EDF2F7;
 }
 
 .section-title-row h2 {
   margin: 0;
   font-size: 18px;
   font-weight: 700;
-  color: #ffffff;
+  color: #172033;
 }
 
 .section-title-row span {
-  font-size: 12px;
-  color: #8da2be;
+  font-size: 12.5px;
+  color: #64748B;
 }
 
 .receipts-grid {
@@ -69,8 +72,8 @@
 }
 
 .receipt-card {
-  background: rgba(3, 9, 20, 0.65);
-  border: 1px solid rgba(0, 217, 255, 0.15);
+  background: #F4F7FB;
+  border: 1px solid #E2E8F0;
   border-radius: 14px;
   padding: 20px;
   display: flex;
@@ -83,30 +86,31 @@
   align-items: flex-start;
   margin-bottom: 14px;
   padding-bottom: 12px;
-  border-bottom: 1px solid rgba(0, 217, 255, 0.1);
+  border-bottom: 1px solid #E2E8F0;
 }
 
 .rcpt-num {
   font-size: 11px;
-  font-family: monospace;
-  color: #ffc928;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #2563EB;
+  font-weight: 700;
   display: block;
 }
 
 .rcpt-proj {
   font-size: 15px;
-  color: #ffffff;
+  color: #172033;
   font-weight: 700;
 }
 
 .rcpt-badge-verified {
-  padding: 3px 8px;
-  background: rgba(34, 197, 94, 0.15);
-  border: 1px solid rgba(34, 197, 94, 0.4);
-  border-radius: 12px;
-  font-size: 10px;
+  padding: 3px 9px;
+  background: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  border-radius: 999px;
+  font-size: 10.5px;
   font-weight: 700;
-  color: #4ade80;
+  color: #15803D;
 }
 
 .rcpt-body {
@@ -120,50 +124,50 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 12px;
+  font-size: 12.5px;
 }
 
 .rcpt-row span {
-  color: #8da2be;
+  color: #64748B;
 }
 
 .rcpt-row strong {
-  color: #e2e8f0;
+  color: #172033;
 }
 
 .rcpt-row code {
-  color: #00d9ff;
-  font-family: monospace;
-  font-size: 11px;
+  color: #2563EB;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
 }
 
 .amt-bold {
-  color: #22c55e !important;
+  color: #16A34A !important;
   font-size: 14px !important;
 }
 
 .view-receipt-btn {
   width: 100%;
   padding: 9px;
-  background: rgba(0, 217, 255, 0.1);
-  border: 1px solid #00d9ff;
-  border-radius: 8px;
-  color: #00d9ff;
-  font-size: 12px;
-  font-weight: 700;
+  background: #FFFFFF;
+  border: 1px solid #BFDBFE;
+  border-radius: 9px;
+  color: #2563EB;
+  font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.16s ease;
 }
 
 .view-receipt-btn:hover {
-  background: #00d9ff;
-  color: #030914;
+  background: #2563EB;
+  color: #FFFFFF;
 }
 
 .inv-empty {
   text-align: center;
   padding: 50px 20px;
-  color: #8da2be;
+  color: #64748B;
   font-size: 14px;
 }
 
@@ -179,34 +183,35 @@
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: #8da2be;
-  border-bottom: 1px solid rgba(0, 217, 255, 0.15);
+  letter-spacing: 0.05em;
+  color: #64748B;
+  background: #F4F7FB;
+  border-bottom: 1px solid #E2E8F0;
 }
 
 .inv-table td {
-  padding: 16px 14px;
-  font-size: 13px;
-  color: #e2e8f0;
-  border-bottom: 1px solid rgba(0, 217, 255, 0.08);
+  padding: 15px 14px;
+  font-size: 13.5px;
+  color: #334155;
+  border-bottom: 1px solid #EDF2F7;
 }
 
 .inv-sub {
   display: block;
-  font-size: 11px;
-  color: #8da2be;
+  font-size: 12px;
+  color: #64748B;
 }
 
-.cyan-txt { color: #00d9ff; font-weight: 700; }
-.green-txt { color: #22c55e; font-weight: 700; }
-.gold-txt { color: #ffc928; font-weight: 800; }
+.cyan-txt { color: #2563EB; font-weight: 700; }
+.green-txt { color: #16A34A; font-weight: 700; }
+.gold-txt { color: #D97706; font-weight: 800; }
 
 /* Modal Paper (Printable Invoice/Receipt) */
 .rcpt-modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(8px);
+  background: rgba(20, 33, 61, 0.5);
+  backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -215,13 +220,14 @@
 }
 
 .rcpt-modal-paper {
-  background: #ffffff;
-  color: #111827;
-  border-radius: 12px;
+  background: #FFFFFF;
+  color: #172033;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
   width: 100%;
   max-width: 650px;
   padding: 36px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+  box-shadow: var(--phoenix-shadow-lg);
 }
 
 .paper-header {
@@ -245,15 +251,15 @@
 .paper-brand h2 {
   margin: 0;
   font-size: 18px;
-  color: #030914;
+  color: #14213D;
   font-weight: 800;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.4px;
 }
 
 .paper-brand p {
   margin: 2px 0 0;
-  font-size: 11px;
-  color: #64748b;
+  font-size: 12px;
+  color: #64748B;
 }
 
 .paper-receipt-meta {
@@ -263,26 +269,26 @@
 .paper-receipt-meta h3 {
   margin: 0;
   font-size: 14px;
-  color: #1e40af;
+  color: #2563EB;
   font-weight: 800;
 }
 
 .paper-receipt-meta span {
-  font-family: monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 12px;
-  color: #0f172a;
+  color: #172033;
   font-weight: 700;
 }
 
 .paper-receipt-meta p {
   margin: 2px 0 0;
   font-size: 11px;
-  color: #64748b;
+  color: #64748B;
 }
 
 .paper-divider {
   height: 1px;
-  background: #e2e8f0;
+  background: #E2E8F0;
   margin: 20px 0;
 }
 
@@ -295,20 +301,20 @@
 
 .paper-details-grid label {
   font-size: 11px;
-  color: #64748b;
+  color: #64748B;
   text-transform: uppercase;
   display: block;
 }
 
 .paper-details-grid strong {
   font-size: 14px;
-  color: #0f172a;
+  color: #172033;
 }
 
 .paper-details-grid p {
   margin: 2px 0 0;
-  font-size: 11px;
-  color: #64748b;
+  font-size: 12px;
+  color: #64748B;
 }
 
 .paper-table {
@@ -318,8 +324,8 @@
 }
 
 .paper-table th {
-  background: #f1f5f9;
-  padding: 8px 12px;
+  background: #F4F7FB;
+  padding: 10px 12px;
   text-align: left;
   font-size: 11px;
   text-transform: uppercase;
@@ -328,9 +334,9 @@
 
 .paper-table td {
   padding: 12px;
-  border-bottom: 1px solid #e2e8f0;
-  font-size: 12px;
-  color: #1e293b;
+  border-bottom: 1px solid #E2E8F0;
+  font-size: 13px;
+  color: #172033;
 }
 
 .paper-total-row {
@@ -340,10 +346,11 @@
   gap: 14px;
   font-size: 16px;
   margin-bottom: 24px;
+  color: #172033;
 }
 
 .paper-total-row strong {
-  color: #047857;
+  color: #16A34A;
   font-size: 20px;
 }
 
@@ -351,7 +358,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-top: 1px dashed #cbd5e1;
+  border-top: 1px dashed #CBD5E1;
   padding-top: 18px;
 }
 
@@ -359,24 +366,28 @@
   margin: 0;
   font-size: 12px;
   font-weight: 700;
-  color: #059669;
+  color: #16A34A;
 }
 
 .sub-txt {
   margin: 2px 0 0;
-  font-size: 10px;
-  color: #94a3b8;
+  font-size: 11px;
+  color: #64748B;
 }
 
 .paper-print-btn {
   padding: 10px 18px;
-  background: #1e40af;
-  color: #ffffff;
+  background: #14213D;
+  color: #FFFFFF;
   border: none;
-  border-radius: 8px;
-  font-weight: 700;
+  border-radius: 9px;
+  font-weight: 600;
   font-size: 13px;
   cursor: pointer;
+}
+
+.paper-print-btn:hover {
+  background: #2563EB;
 }
 
 /* Responsive */

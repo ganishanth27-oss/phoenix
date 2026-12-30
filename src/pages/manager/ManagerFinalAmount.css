@@ -1,22 +1,23 @@
 /* =====================================================
-   MANAGER FINAL AMOUNT STYLES
+   MANAGER FINAL AMOUNT — ENTERPRISE LIGHT THEME
 ===================================================== */
 
 .manager-final-amount-page {
-  padding: 32px;
+  padding: 28px 0;
   max-width: 1400px;
   margin: 0 auto;
+  font-family: var(--font-body, "Inter", sans-serif);
 }
 
 .final-amt-header {
-  margin-bottom: 28px;
+  margin-bottom: 26px;
 }
 
 .badge-mgr {
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 2px;
-  color: #00d9ff;
+  letter-spacing: 0.1em;
+  color: #2563EB;
   text-transform: uppercase;
 }
 
@@ -24,40 +25,43 @@
   margin: 6px 0;
   font-size: 28px;
   font-weight: 800;
-  color: #ffffff;
-  letter-spacing: -0.5px;
+  color: #172033;
+  letter-spacing: -0.02em;
 }
 
 .final-amt-header p {
   margin: 0;
   font-size: 14px;
-  color: #a9b7ca;
+  color: #64748B;
 }
 
 .final-amt-card {
-  background: rgba(7, 20, 38, 0.7);
-  border: 1px solid rgba(0, 217, 255, 0.16);
-  border-radius: 18px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
   padding: 24px;
+  box-shadow: var(--phoenix-shadow-sm);
 }
 
 .card-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #EDF2F7;
 }
 
 .card-top h2 {
   margin: 0;
   font-size: 18px;
   font-weight: 700;
-  color: #ffffff;
+  color: #172033;
 }
 
 .card-top span {
-  font-size: 12px;
-  color: #8da2be;
+  font-size: 12.5px;
+  color: #64748B;
 }
 
 .mgr-table {
@@ -71,62 +75,69 @@
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
-  color: #8da2be;
-  border-bottom: 1px solid rgba(0, 217, 255, 0.15);
+  letter-spacing: 0.05em;
+  color: #64748B;
+  background: #F4F7FB;
+  border-bottom: 1px solid #E2E8F0;
 }
 
 .mgr-table td {
-  padding: 16px 14px;
-  font-size: 13px;
-  color: #e2e8f0;
-  border-bottom: 1px solid rgba(0, 217, 255, 0.08);
+  padding: 15px 14px;
+  font-size: 13.5px;
+  color: #334155;
+  border-bottom: 1px solid #EDF2F7;
+}
+
+.mgr-table tbody tr:hover td {
+  background: #F8FAFC;
 }
 
 .prop-pill {
   display: inline-block;
-  padding: 3px 8px;
-  border-radius: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
   font-size: 11px;
   font-weight: 700;
 }
 
 .prop-pill.pill-none {
-  color: #64748b;
+  color: #64748B;
+  background: #F1F5F9;
 }
 
 .prop-pill.pill-pending_approval {
-  background: rgba(255, 201, 40, 0.15);
-  color: #ffc928;
-  border: 1px solid rgba(255, 201, 40, 0.4);
+  background: #FFFBEB;
+  color: #B45309;
+  border: 1px solid #FDE68A;
 }
 
 .prop-pill.pill-approved {
-  background: rgba(34, 197, 94, 0.15);
-  color: #4ade80;
-  border: 1px solid rgba(34, 197, 94, 0.4);
+  background: #F0FDF4;
+  color: #15803D;
+  border: 1px solid #BBF7D0;
 }
 
 .btn-propose-amt {
-  padding: 6px 14px;
-  background: rgba(0, 217, 255, 0.12);
-  border: 1px solid #00d9ff;
-  border-radius: 7px;
-  color: #00d9ff;
-  font-size: 12px;
-  font-weight: 700;
+  padding: 7px 14px;
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  border-radius: 8px;
+  color: #2563EB;
+  font-size: 12.5px;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.16s ease;
 }
 
 .btn-propose-amt:hover {
-  background: #00d9ff;
-  color: #030914;
+  background: #2563EB;
+  color: #FFFFFF;
 }
 
 .mgr-empty {
   text-align: center;
   padding: 60px 20px;
-  color: #8da2be;
+  color: #64748B;
   font-size: 14px;
 }
 
@@ -134,8 +145,8 @@
 .mgr-modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.8);
-  backdrop-filter: blur(8px);
+  background: rgba(20, 33, 61, 0.45);
+  backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -144,12 +155,13 @@
 }
 
 .mgr-modal-panel {
-  background: #071426;
-  border: 1px solid rgba(0, 217, 255, 0.25);
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
   border-radius: 18px;
   width: 100%;
   max-width: 520px;
   padding: 26px;
+  box-shadow: var(--phoenix-shadow-lg);
 }
 
 .modal-header {
@@ -161,42 +173,47 @@
 
 .modal-header h3 {
   margin: 0;
-  font-size: 18px;
-  color: #ffffff;
+  font-size: 19px;
+  font-weight: 700;
+  color: #172033;
 }
 
 .modal-header p {
-  margin: 2px 0 0;
-  font-size: 12px;
-  color: #00d9ff;
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: #2563EB;
 }
 
 .close-btn {
-  background: none;
-  border: none;
-  color: #8da2be;
-  font-size: 18px;
+  background: #F4F7FB;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  color: #334155;
+  font-size: 16px;
   cursor: pointer;
 }
 
 .current-fin-summary {
   display: flex;
   justify-content: space-between;
-  background: rgba(3, 9, 20, 0.6);
-  padding: 12px 16px;
+  background: #F4F7FB;
+  border: 1px solid #E2E8F0;
+  padding: 14px 16px;
   border-radius: 10px;
   margin-bottom: 18px;
-  font-size: 12px;
+  font-size: 12.5px;
 }
 
 .current-fin-summary span {
-  color: #8da2be;
+  color: #64748B;
   display: block;
 }
 
 .current-fin-summary strong {
-  color: #ffffff;
-  font-size: 14px;
+  color: #172033;
+  font-size: 15px;
 }
 
 .mgr-prop-form {
@@ -208,20 +225,24 @@
 .mgr-prop-form input,
 .mgr-prop-form select,
 .mgr-prop-form textarea {
-  background: #ffffff !important;
-  color: #111827 !important;
-  border: 1px solid rgba(0, 217, 255, 0.25);
-  border-radius: 8px;
+  background: #FFFFFF;
+  color: #172033;
+  border: 1px solid #CBD5E1;
+  border-radius: 9px;
   padding: 10px 12px;
   font-size: 14px;
 }
 
 .modal-submit-btn {
-  padding: 10px 18px;
-  background: linear-gradient(135deg, #00d9ff 0%, #1769ff 100%);
-  color: #030914;
+  padding: 11px 18px;
+  background: #2563EB;
+  color: #FFFFFF;
   border: none;
-  border-radius: 8px;
-  font-weight: 700;
+  border-radius: 9px;
+  font-weight: 600;
   cursor: pointer;
+}
+
+.modal-submit-btn:hover {
+  background: #1D4ED8;
 }

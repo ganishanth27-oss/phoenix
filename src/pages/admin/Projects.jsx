@@ -1462,13 +1462,13 @@ function Projects() {
                     padding:
                       "10px",
                     border:
-                      "1px solid #ef4444",
+                      "1px solid #FECACA",
                     borderRadius:
                       "9px",
                     background:
-                      "rgba(239, 68, 68, 0.12)",
+                      "#FEF2F2",
                     color:
-                      "#f87171",
+                      "#DC2626",
                     fontWeight:
                       "700",
                     cursor:
@@ -1501,11 +1501,11 @@ function Projects() {
           position: "fixed",
           bottom: "24px",
           right: "24px",
-          background: "#0284c7",
-          color: "#ffffff",
+          background: "#14213D",
+          color: "#FFFFFF",
           padding: "12px 20px",
           borderRadius: "10px",
-          boxShadow: "0 10px 25px rgba(0,0,0,0.4)",
+          boxShadow: "0 10px 25px rgba(20,33,61,0.22)",
           fontWeight: "600",
           fontSize: "14px",
           zIndex: 2000,
@@ -1520,8 +1520,8 @@ function Projects() {
           style={{
             position: "fixed",
             inset: 0,
-            background: "rgba(0, 0, 0, 0.8)",
-            backdropFilter: "blur(6px)",
+            background: "rgba(20, 33, 61, 0.45)",
+            backdropFilter: "blur(4px)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -1532,68 +1532,70 @@ function Projects() {
         >
           <div
             style={{
-              background: "#071426",
-              border: "1px solid rgba(239, 68, 68, 0.35)",
+              background: "#FFFFFF",
+              border: "1px solid #E2E8F0",
               borderRadius: "18px",
               width: "100%",
               maxWidth: "480px",
               padding: "28px",
               textAlign: "center",
-              color: "#f8fafc",
+              color: "#172033",
+              boxShadow: "0 16px 40px rgba(20, 33, 61, 0.16)",
             }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div style={{ fontSize: "40px", marginBottom: "12px" }}>⚠️</div>
-            <h3 style={{ margin: "0 0 10px 0", fontSize: "20px", color: "#f8fafc" }}>
+            <div style={{ fontSize: "38px", marginBottom: "10px" }}>⚠️</div>
+            <h3 style={{ margin: "0 0 10px 0", fontSize: "20px", color: "#172033", fontWeight: "700" }}>
               Delete Project
             </h3>
-            <p style={{ color: "#cbd5e1", fontSize: "14px", marginBottom: "16px" }}>
+            <p style={{ color: "#334155", fontSize: "14px", marginBottom: "16px" }}>
               Are you sure you want to delete this project?
             </p>
 
             <div style={{
-              background: "rgba(0, 0, 0, 0.4)",
-              border: "1px solid rgba(239, 68, 68, 0.3)",
+              background: "#FEF2F2",
+              border: "1px solid #FECACA",
               padding: "12px",
-              borderRadius: "8px",
+              borderRadius: "10px",
               marginBottom: "16px",
               textAlign: "left",
             }}>
-              <strong style={{ display: "block", color: "#f1f5f9", fontSize: "15px" }}>
+              <strong style={{ display: "block", color: "#172033", fontSize: "15px" }}>
                 {deleteConfirmProject.name}
               </strong>
-              <small style={{ color: "#94a3b8" }}>
+              <small style={{ color: "#64748B" }}>
                 ID: {deleteConfirmProject.id}
               </small>
             </div>
 
             {deleteError ? (
               <div style={{
-                background: "rgba(239, 68, 68, 0.2)",
-                border: "1px solid #ef4444",
-                borderRadius: "8px",
+                background: "#FEF2F2",
+                border: "1px solid #FECACA",
+                borderRadius: "10px",
                 padding: "12px",
                 marginBottom: "20px",
-                color: "#fca5a5",
+                color: "#991B1B",
                 fontSize: "13px",
                 textAlign: "left",
                 lineHeight: "1.5",
               }}>
                 🛡️ <strong>Financial Protection Triggered:</strong>
                 <p style={{ margin: "4px 0 0 0" }}>{deleteError}</p>
-                <p style={{ margin: "6px 0 0 0", color: "#e2e8f0" }}>
+                <p style={{ margin: "6px 0 0 0", color: "#334155" }}>
                   <em>Tip: Change the project status to <strong>Completed</strong> or <strong>On Hold</strong> instead of deleting to keep financial audit records intact.</em>
                 </p>
               </div>
             ) : (
               <p style={{
-                fontSize: "12px",
-                color: "#94a3b8",
+                fontSize: "12.5px",
+                color: "#334155",
                 lineHeight: "1.5",
                 textAlign: "left",
-                background: "rgba(239, 68, 68, 0.08)",
+                background: "#F4F7FB",
+                border: "1px solid #E2E8F0",
                 padding: "10px 12px",
-                borderRadius: "8px",
+                borderRadius: "10px",
                 marginBottom: "20px",
               }}>
                 🛡️ <strong>Safety Check:</strong> Projects with verified client transactions or invoices cannot be deleted to preserve financial audit compliance.
@@ -1606,11 +1608,11 @@ function Projects() {
                 disabled={isDeletingProject}
                 onClick={() => setDeleteConfirmProject(null)}
                 style={{
-                  background: "rgba(255, 255, 255, 0.1)",
-                  border: "1px solid rgba(255, 255, 255, 0.2)",
-                  color: "#cbd5e1",
+                  background: "#FFFFFF",
+                  border: "1px solid #CBD5E1",
+                  color: "#334155",
                   padding: "10px 20px",
-                  borderRadius: "8px",
+                  borderRadius: "9px",
                   cursor: "pointer",
                   fontWeight: "600",
                 }}
@@ -1623,11 +1625,11 @@ function Projects() {
                   disabled={isDeletingProject}
                   onClick={executeDeleteProject}
                   style={{
-                    background: "#dc2626",
-                    border: "1px solid #ef4444",
-                    color: "#ffffff",
+                    background: "#DC2626",
+                    border: "1px solid #DC2626",
+                    color: "#FFFFFF",
                     padding: "10px 22px",
-                    borderRadius: "8px",
+                    borderRadius: "9px",
                     cursor: "pointer",
                     fontWeight: "700",
                   }}
