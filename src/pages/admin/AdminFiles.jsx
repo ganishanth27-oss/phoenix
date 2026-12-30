@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
+import DeleteConfirmModal, { TrashIcon } from "../../components/DeleteConfirmModal";
 import "./AdminFiles.css";
 
 const BUCKET_NAME = "phoenix-files";
@@ -18,6 +19,16 @@ function AdminFiles() {
 
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
+
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
+  const [toast, setToast] = useState({ message: "", type: "success" });
+
+  const showToast = (message, type = "success") => {
+    setToast({ message, type });
+    setTimeout(() => setToast({ message: "", type: "success" }), 3500);
+  };
 
   useEffect(() => {
     loadData();
@@ -222,62 +233,43 @@ function AdminFiles() {
     }
   };
 
-  const deleteFile = async (file) => {
-    const confirmed = window.confirm(
-      `Delete "${file.file_name}"?`
-    );
+  const deleteFile = (file) => {
+    setDeleteError("");
+    setDeleteTarget(file);
+  };
 
-    if (!confirmed) {
-      return;
-    }
+  const confirmDeleteFile = async () => {
+    if (!deleteTarget || deleting) return;
+    setDeleting(true);
+    setDeleteError("");
 
     try {
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
-
-      if (!user) {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) {
         navigate("/");
         return;
       }
 
-      // Delete from Storage
-      const { error: storageError } =
-        await supabase.storage
-          .from(BUCKET_NAME)
-          .remove([file.file_path]);
+      const res = await fetch(`/api/admin/files/${deleteTarget.id}`, {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${session.access_token}`,
+        },
+      });
 
-      if (storageError) {
-        throw storageError;
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.success) {
+        throw new Error(json.message || json.error || "Failed to delete file.");
       }
 
-      // Delete database record
-      const { error: databaseError } =
-        await supabase
-          .from("files")
-          .delete()
-          .eq("id", file.id);
-
-      if (databaseError) {
-        throw databaseError;
-      }
-
-      // Activity log
-      await supabase
-        .from("activity_logs")
-        .insert({
-          user_id: user.id,
-          action: "delete_file",
-          description:
-            `Deleted file: ${file.file_name}`,
-        });
-
-      alert("File deleted successfully.");
-
-      await loadData();
+      setFiles((prev) => prev.filter((f) => f.id !== deleteTarget.id));
+      setDeleteTarget(null);
+      showToast("Record deleted successfully.");
     } catch (error) {
-      console.error("Delete error:", error);
-      alert(error.message);
+      console.error("Delete file error:", error);
+      setDeleteError(error.message || "Failed to delete file.");
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -614,12 +606,11 @@ function AdminFiles() {
                         </button>
 
                         <button
-                          className="delete-file-button"
-                          onClick={() =>
-                            deleteFile(file)
-                          }
+                          className="px-btn-delete-inline"
+                          onClick={() => deleteFile(file)}
+                          title={`Delete ${file.file_name}`}
                         >
-                          Delete
+                          <TrashIcon size={14} /> Delete
                         </button>
 
                       </div>
@@ -639,6 +630,25 @@ function AdminFiles() {
         )}
 
       </section>
+
+      <DeleteConfirmModal
+        isOpen={Boolean(deleteTarget)}
+        title="Delete Confirmation"
+        itemName={deleteTarget?.file_name}
+        itemMeta={deleteTarget ? `Removes file from storage and database` : ""}
+        message="Are you sure you want to delete this record? This action cannot be undone."
+        error={deleteError}
+        loading={deleting}
+        confirmLabel="Delete"
+        onCancel={() => !deleting && setDeleteTarget(null)}
+        onConfirm={confirmDeleteFile}
+      />
+
+      {toast.message && (
+        <div className={`px-admin-toast ${toast.type === "error" ? "error" : ""}`}>
+          {toast.type === "error" ? "⚠" : "✓"} {toast.message}
+        </div>
+      )}
 
     </div>
   );

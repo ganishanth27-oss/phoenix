@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
+import DeleteConfirmModal, { TrashIcon } from "../../components/DeleteConfirmModal";
 import "./Users.css";
 
 function Users() {
@@ -10,6 +11,11 @@ function Users() {
   const [showForm, setShowForm] = useState(false);
   const [creating, setCreating] = useState(false);
 
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
+  const [toast, setToast] = useState({ message: "", type: "success" });
+
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -18,8 +24,13 @@ function Users() {
     managerId: "",
   });
 
-  // Render backend URL
-  const API_URL = import.meta.env.VITE_API_URL;
+  // Backend URL (falls back to Vite proxy /api when empty)
+  const API_URL = import.meta.env.VITE_API_URL || "";
+
+  const showToast = (message, type = "success") => {
+    setToast({ message, type });
+    setTimeout(() => setToast({ message: "", type: "success" }), 3500);
+  };
 
   useEffect(() => {
     loadUsers();
@@ -101,13 +112,6 @@ function Users() {
 
     if (form.password.length < 6) {
       alert("Password must be at least 6 characters.");
-      return;
-    }
-
-    if (!API_URL) {
-      alert(
-        "Backend API URL is not configured. Please check your .env file."
-      );
       return;
     }
 
@@ -209,6 +213,44 @@ function Users() {
     }
 
     await loadUsers();
+  };
+
+  // =========================
+  // DELETE USER
+  // =========================
+
+  const confirmDeleteUser = async () => {
+    if (!deleteTarget || deleting) return;
+    setDeleting(true);
+    setDeleteError("");
+
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) {
+        throw new Error("Your admin session has expired. Please login again.");
+      }
+
+      const response = await fetch(`/api/admin/users/${deleteTarget.id}`, {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${session.access_token}`,
+        },
+      });
+
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || result.error || "Failed to delete user.");
+      }
+
+      setUsers((prev) => prev.filter((u) => u.id !== deleteTarget.id));
+      setDeleteTarget(null);
+      showToast("Record deleted successfully.");
+    } catch (error) {
+      console.error("Delete user error:", error);
+      setDeleteError(error.message || "Failed to delete user.");
+    } finally {
+      setDeleting(false);
+    }
   };
 
   // =========================
@@ -565,18 +607,30 @@ function Users() {
                     {/* ACTION */}
 
                     <td>
+                      <div style={{ display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" }}>
+                        <button
+                          className="user-status-btn"
+                          onClick={() =>
+                            handleToggleStatus(user)
+                          }
+                        >
+                          {user.status === "active"
+                            ? "Deactivate"
+                            : "Activate"}
+                        </button>
 
-                      <button
-                        className="user-status-btn"
-                        onClick={() =>
-                          handleToggleStatus(user)
-                        }
-                      >
-                        {user.status === "active"
-                          ? "Deactivate"
-                          : "Activate"}
-                      </button>
-
+                        <button
+                          type="button"
+                          className="px-btn-delete-inline"
+                          onClick={() => {
+                            setDeleteError("");
+                            setDeleteTarget(user);
+                          }}
+                          title={`Delete ${user.name}`}
+                        >
+                          <TrashIcon size={14} /> Delete
+                        </button>
+                      </div>
                     </td>
 
                   </tr>
@@ -592,6 +646,25 @@ function Users() {
         )}
 
       </div>
+
+      <DeleteConfirmModal
+        isOpen={Boolean(deleteTarget)}
+        title="Delete Confirmation"
+        itemName={deleteTarget?.name}
+        itemMeta={deleteTarget ? `${deleteTarget.email} · User profile and login access will be removed` : ""}
+        message="Are you sure you want to delete this record? This action cannot be undone."
+        error={deleteError}
+        loading={deleting}
+        confirmLabel="Delete"
+        onCancel={() => !deleting && setDeleteTarget(null)}
+        onConfirm={confirmDeleteUser}
+      />
+
+      {toast.message && (
+        <div className={`px-admin-toast ${toast.type === "error" ? "error" : ""}`}>
+          {toast.type === "error" ? "⚠" : "✓"} {toast.message}
+        </div>
+      )}
 
     </div>
   );

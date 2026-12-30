@@ -472,13 +472,14 @@ function Projects() {
 
       if (!res.ok) {
         if (resJson.blocked) {
-          setDeleteError(resJson.error || "Cannot delete project with financial transactions.");
+          setDeleteError(resJson.message || resJson.error || "Cannot delete project with financial transactions.");
           return;
         }
-        throw new Error(resJson.error || "Failed to delete project");
+        throw new Error(resJson.message || resJson.error || "Failed to delete project");
       }
 
-      showToast(`Project "${deleteConfirmProject.name}" deleted successfully.`);
+      setProjects((prev) => prev.filter((p) => p.id !== deleteConfirmProject.id));
+      showToast("Record deleted successfully.");
       setDeleteConfirmProject(null);
       await loadData();
     } catch (error) {

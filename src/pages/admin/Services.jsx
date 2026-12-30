@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
+import DeleteConfirmModal, { TrashIcon } from "../../components/DeleteConfirmModal";
 import "./Services.css";
 
 function Services() {
@@ -12,6 +13,16 @@ function Services() {
   const [description, setDescription] = useState("");
 
   const [editingId, setEditingId] = useState(null);
+
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
+  const [toast, setToast] = useState({ message: "", type: "success" });
+
+  const showToast = (message, type = "success") => {
+    setToast({ message, type });
+    setTimeout(() => setToast({ message: "", type: "success" }), 3500);
+  };
 
   useEffect(() => {
     loadServices();
@@ -109,24 +120,43 @@ function Services() {
     loadServices();
   };
 
-  const handleDelete = async (id) => {
-    const confirmed = window.confirm(
-      "Are you sure you want to delete this service?"
-    );
+  const handleDelete = (service) => {
+    setDeleteError("");
+    setDeleteTarget(service);
+  };
 
-    if (!confirmed) return;
+  const confirmDeleteService = async () => {
+    if (!deleteTarget || deleting) return;
+    setDeleting(true);
+    setDeleteError("");
 
-    const { error } = await supabase
-      .from("services")
-      .delete()
-      .eq("id", id);
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) {
+        throw new Error("Your admin session has expired. Please login again.");
+      }
 
-    if (error) {
-      alert(error.message);
-      return;
+      const res = await fetch(`/api/admin/services/${deleteTarget.id}`, {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${session.access_token}`,
+        },
+      });
+
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.success) {
+        throw new Error(json.message || json.error || "Failed to delete service.");
+      }
+
+      setServices((prev) => prev.filter((s) => s.id !== deleteTarget.id));
+      setDeleteTarget(null);
+      showToast("Record deleted successfully.");
+    } catch (error) {
+      console.error("Delete service error:", error);
+      setDeleteError(error.message || "Failed to delete service.");
+    } finally {
+      setDeleting(false);
     }
-
-    loadServices();
   };
 
   return (
@@ -298,12 +328,11 @@ function Services() {
                         </button>
 
                         <button
-                          className="delete-btn"
-                          onClick={() =>
-                            handleDelete(service.id)
-                          }
+                          className="px-btn-delete-inline"
+                          onClick={() => handleDelete(service)}
+                          title={`Delete ${service.name}`}
                         >
-                          Delete
+                          <TrashIcon size={14} /> Delete
                         </button>
 
                       </div>
@@ -321,6 +350,25 @@ function Services() {
         )}
 
       </div>
+
+      <DeleteConfirmModal
+        isOpen={Boolean(deleteTarget)}
+        title="Delete Confirmation"
+        itemName={deleteTarget?.name}
+        itemMeta="Related projects, requests, and tasks will remain intact (unlinked)."
+        message="Are you sure you want to delete this record? This action cannot be undone."
+        error={deleteError}
+        loading={deleting}
+        confirmLabel="Delete"
+        onCancel={() => !deleting && setDeleteTarget(null)}
+        onConfirm={confirmDeleteService}
+      />
+
+      {toast.message && (
+        <div className={`px-admin-toast ${toast.type === "error" ? "error" : ""}`}>
+          {toast.type === "error" ? "⚠" : "✓"} {toast.message}
+        </div>
+      )}
 
     </div>
   );

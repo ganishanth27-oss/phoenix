@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
+import DeleteConfirmModal, { TrashIcon } from "../../components/DeleteConfirmModal";
 import "./Managers.css";
 
 function Managers() {
@@ -9,6 +10,11 @@ function Managers() {
   const [showForm, setShowForm] = useState(false);
   const [creating, setCreating] = useState(false);
 
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
+  const [toast, setToast] = useState({ message: "", type: "success" });
+
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -16,8 +22,13 @@ function Managers() {
     password: "",
   });
 
-  // Render backend URL from .env
-  const API_URL = import.meta.env.VITE_API_URL;
+  // Backend URL from .env (falls back to Vite proxy /api when empty)
+  const API_URL = import.meta.env.VITE_API_URL || "";
+
+  const showToast = (message, type = "success") => {
+    setToast({ message, type });
+    setTimeout(() => setToast({ message: "", type: "success" }), 3500);
+  };
 
   useEffect(() => {
     loadManagers();
@@ -80,13 +91,6 @@ function Managers() {
       return;
     }
 
-    if (!API_URL) {
-      alert(
-        "Backend API URL is not configured. Please check your .env file."
-      );
-      return;
-    }
-
     setCreating(true);
 
     try {
@@ -102,7 +106,7 @@ function Managers() {
         return;
       }
 
-      // Send request to Render backend
+      // Send request to backend (uses VITE_API_URL or Vite proxy /api)
       const response = await fetch(
         `${API_URL}/api/admin/managers`,
         {
@@ -184,6 +188,44 @@ function Managers() {
     }
 
     await loadManagers();
+  };
+
+  // =========================
+  // DELETE MANAGER
+  // =========================
+
+  const confirmDeleteManager = async () => {
+    if (!deleteTarget || deleting) return;
+    setDeleting(true);
+    setDeleteError("");
+
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) {
+        throw new Error("Your admin session has expired. Please login again.");
+      }
+
+      const response = await fetch(`/api/admin/managers/${deleteTarget.id}`, {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${session.access_token}`,
+        },
+      });
+
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || result.error || "Failed to delete manager.");
+      }
+
+      setManagers((prev) => prev.filter((m) => m.id !== deleteTarget.id));
+      setDeleteTarget(null);
+      showToast("Record deleted successfully.");
+    } catch (error) {
+      console.error("Delete manager error:", error);
+      setDeleteError(error.message || "Failed to delete manager.");
+    } finally {
+      setDeleting(false);
+    }
   };
 
   // =========================
@@ -503,20 +545,32 @@ function Managers() {
                     {/* ACTION */}
 
                     <td>
+                      <div style={{ display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" }}>
+                        <button
+                          className="status-btn"
+                          onClick={() =>
+                            handleToggleStatus(
+                              manager
+                            )
+                          }
+                        >
+                          {manager.status === "active"
+                            ? "Deactivate"
+                            : "Activate"}
+                        </button>
 
-                      <button
-                        className="status-btn"
-                        onClick={() =>
-                          handleToggleStatus(
-                            manager
-                          )
-                        }
-                      >
-                        {manager.status === "active"
-                          ? "Deactivate"
-                          : "Activate"}
-                      </button>
-
+                        <button
+                          type="button"
+                          className="px-btn-delete-inline"
+                          onClick={() => {
+                            setDeleteError("");
+                            setDeleteTarget(manager);
+                          }}
+                          title={`Delete ${manager.name}`}
+                        >
+                          <TrashIcon size={14} /> Delete
+                        </button>
+                      </div>
                     </td>
 
                   </tr>
@@ -532,6 +586,25 @@ function Managers() {
         )}
 
       </div>
+
+      <DeleteConfirmModal
+        isOpen={Boolean(deleteTarget)}
+        title="Delete Confirmation"
+        itemName={deleteTarget?.name}
+        itemMeta={deleteTarget ? `${deleteTarget.email} · Assigned projects & tasks will be unassigned` : ""}
+        message="Are you sure you want to delete this record? This action cannot be undone."
+        error={deleteError}
+        loading={deleting}
+        confirmLabel="Delete"
+        onCancel={() => !deleting && setDeleteTarget(null)}
+        onConfirm={confirmDeleteManager}
+      />
+
+      {toast.message && (
+        <div className={`px-admin-toast ${toast.type === "error" ? "error" : ""}`}>
+          {toast.type === "error" ? "⚠" : "✓"} {toast.message}
+        </div>
+      )}
 
     </div>
   );

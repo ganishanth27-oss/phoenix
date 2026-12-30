@@ -160,14 +160,15 @@ function Tasks() {
     setLoadingDeleted(true);
     try {
       const { data: { session } } = await supabase.auth.getSession();
-      const res = await fetch("/api/admin/deleted-items?type=task", {
+      const res = await fetch("/api/admin/deleted-items", {
         headers: {
           Authorization: `Bearer ${session?.access_token || ""}`,
         },
       });
       if (res.ok) {
         const json = await res.json();
-        setDeletedTasks(json.data || []);
+        const list = json.data || json.items || [];
+        setDeletedTasks(list.filter((it) => it.category === "tasks" || it.type === "Task"));
       }
     } catch (err) {
       console.error("Failed to load deleted tasks:", err);
@@ -303,11 +304,11 @@ function Tasks() {
 
       if (!res.ok) {
         const errJson = await res.json().catch(() => ({}));
-        throw new Error(errJson.error || "Failed to delete task");
+        throw new Error(errJson.message || errJson.error || "Failed to delete task");
       }
 
       setTasks((prev) => prev.filter((t) => t.id !== deleteConfirmTask.id));
-      showToast(`Task "${deleteConfirmTask.title}" moved to Recycle Bin.`);
+      showToast("Record deleted successfully.");
       setDeleteConfirmTask(null);
     } catch (err) {
       console.error("Delete task error:", err);
@@ -329,16 +330,16 @@ function Tasks() {
         },
         body: JSON.stringify({
           id: item.id,
-          type: "task",
+          category: item.category || "tasks",
         }),
       });
 
       if (!res.ok) {
         const errJson = await res.json().catch(() => ({}));
-        throw new Error(errJson.error || "Failed to restore");
+        throw new Error(errJson.message || errJson.error || "Failed to restore");
       }
 
-      showToast(`Task restored successfully.`);
+      showToast("Task restored successfully.");
       await loadDeletedTasks();
       await loadData();
     } catch (err) {

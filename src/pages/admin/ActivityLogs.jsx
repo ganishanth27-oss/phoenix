@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
+import DeleteConfirmModal, { TrashIcon } from "../../components/DeleteConfirmModal";
 import "./ActivityLogs.css";
 
 function ActivityLogs() {
@@ -8,6 +9,45 @@ function ActivityLogs() {
 
   const [logs, setLogs] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
+  const [toast, setToast] = useState({ message: "", type: "success" });
+
+  const showToast = (message, type = "success") => {
+    setToast({ message, type });
+    setTimeout(() => setToast({ message: "", type: "success" }), 3500);
+  };
+
+  const confirmDeleteLog = async () => {
+    if (!deleteTarget || deleting) return;
+    setDeleting(true);
+    setDeleteError("");
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) throw new Error("Your admin session has expired. Please login again.");
+
+      const res = await fetch(`/api/admin/activity-logs/${deleteTarget.id}`, {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${session.access_token}`,
+        },
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.success) {
+        throw new Error(json.message || json.error || "Failed to delete activity log.");
+      }
+
+      setLogs((prev) => prev.filter((l) => l.id !== deleteTarget.id));
+      setDeleteTarget(null);
+      showToast("Record deleted successfully.");
+    } catch (error) {
+      console.error("Delete activity log error:", error);
+      setDeleteError(error.message || "Failed to delete activity log.");
+    } finally {
+      setDeleting(false);
+    }
+  };
 
   useEffect(() => {
     loadLogs();
@@ -131,6 +171,7 @@ function ActivityLogs() {
                   <th>Action</th>
                   <th>Description</th>
                   <th>Date</th>
+                  <th>Actions</th>
                 </tr>
               </thead>
 
@@ -180,6 +221,20 @@ function ActivityLogs() {
                     <td>
                       {formatDate(log.created_at)}
                     </td>
+
+                    <td>
+                      <button
+                        type="button"
+                        className="px-btn-delete-inline"
+                        onClick={() => {
+                          setDeleteError("");
+                          setDeleteTarget(log);
+                        }}
+                        title="Delete log entry"
+                      >
+                        <TrashIcon size={14} /> Delete
+                      </button>
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -187,6 +242,25 @@ function ActivityLogs() {
           </div>
         )}
       </section>
+
+      <DeleteConfirmModal
+        isOpen={Boolean(deleteTarget)}
+        title="Delete Confirmation"
+        itemName={deleteTarget ? getActionLabel(deleteTarget.action) : ""}
+        itemMeta={deleteTarget?.description}
+        message="Are you sure you want to delete this record? This action cannot be undone."
+        error={deleteError}
+        loading={deleting}
+        confirmLabel="Delete"
+        onCancel={() => !deleting && setDeleteTarget(null)}
+        onConfirm={confirmDeleteLog}
+      />
+
+      {toast.message && (
+        <div className={`px-admin-toast ${toast.type === "error" ? "error" : ""}`}>
+          {toast.type === "error" ? "⚠" : "✓"} {toast.message}
+        </div>
+      )}
     </div>
   );
 }

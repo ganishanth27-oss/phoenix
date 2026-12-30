@@ -1655,6 +1655,7 @@ app.get("/api/admin/tasks", async (req, res) => {
 
     return res.json({
       success: true,
+      data: activeTasks,
       tasks: activeTasks,
     });
   } catch (error) {
@@ -1723,21 +1724,48 @@ app.delete("/api/admin/projects/:id", async (req, res) => {
     if (verifiedTxs.length > 0) {
       return res.status(400).json({
         success: false,
-        message: `Cannot delete project because it contains ${verifiedTxs.length} verified payment receipt(s). Financial audit records cannot be deleted. You may mark the project status as 'Cancelled' instead.`,
+        blocked: true,
+        error: `Cannot delete project because it contains ${verifiedTxs.length} verified payment receipt(s). Financial audit records cannot be deleted. You may mark the project status as 'Completed' or 'On Hold' instead.`,
+        message: `Cannot delete project because it contains ${verifiedTxs.length} verified payment receipt(s). Financial audit records cannot be deleted. You may mark the project status as 'Completed' or 'On Hold' instead.`,
       });
     }
 
-    const { data: projData } = await supabaseAdmin
+    const { data: projData, error: fetchErr } = await supabaseAdmin
       .from("projects")
       .select("*")
       .eq("id", id)
-      .single();
+      .maybeSingle();
 
+    if (fetchErr) {
+      return res.status(500).json({ success: false, message: fetchErr.message });
+    }
+
+    if (!projData) {
+      return res.status(404).json({ success: false, message: "Project not found or already deleted." });
+    }
+
+    // Safely unlink dependent rows before deleting project
+    await supabaseAdmin.from("tasks").update({ project_id: null }).eq("project_id", id);
+    await supabaseAdmin.from("files").update({ project_id: null }).eq("project_id", id);
+    await supabaseAdmin.from("project_users").delete().eq("project_id", id);
+
+    // Perform actual Supabase deletion
+    const { error: deleteErr } = await supabaseAdmin
+      .from("projects")
+      .delete()
+      .eq("id", id);
+
+    if (deleteErr) {
+      console.error("Supabase project delete error:", deleteErr);
+      return res.status(500).json({ success: false, message: deleteErr.message });
+    }
+
+    // Keep audit copy in deleted items store
     store.addDeletedRecord("projects", id, {
       title: projData?.name || "Project",
       type: "Project",
       deleted_by: adminCheck.user.id,
-      deleted_by_name: adminCheck.profile.name,
+      deleted_by_name: adminCheck.profile?.name || "Admin",
       deleted_at: new Date().toISOString(),
       record: projData,
     });
@@ -1750,10 +1778,387 @@ app.delete("/api/admin/projects/:id", async (req, res) => {
 
     return res.json({
       success: true,
-      message: "Item deleted successfully.",
+      message: "Record deleted successfully.",
     });
   } catch (error) {
     console.error("Delete project error:", error);
+    return res.status(500).json({ success: false, message: error.message });
+  }
+});
+
+/* =====================================================
+   ADMIN: DELETE MANAGER (WITH SAFETY CHECKS)
+===================================================== */
+
+app.delete("/api/admin/managers/:id", async (req, res) => {
+  try {
+    const adminCheck = await getAdminFromRequest(req);
+    if (adminCheck.error) {
+      return res.status(401).json({ success: false, message: adminCheck.error });
+    }
+
+    const { id } = req.params;
+
+    if (id === adminCheck.user.id) {
+      return res.status(400).json({
+        success: false,
+        message: "You cannot delete your own administrator account.",
+      });
+    }
+
+    const { data: manager, error: fetchErr } = await supabaseAdmin
+      .from("profiles")
+      .select("id, name, email, role")
+      .eq("id", id)
+      .maybeSingle();
+
+    if (fetchErr) {
+      return res.status(500).json({ success: false, message: fetchErr.message });
+    }
+
+    if (!manager) {
+      return res.status(404).json({ success: false, message: "Manager not found or already deleted." });
+    }
+
+    if (manager.role === "admin") {
+      return res.status(403).json({
+        success: false,
+        message: "Administrator accounts cannot be deleted from this panel.",
+      });
+    }
+
+    // Safely detach assignments so foreign keys never block deletion
+    await supabaseAdmin.from("manager_users").delete().eq("manager_id", id);
+    await supabaseAdmin.from("manager_permissions").delete().eq("manager_id", id);
+    await supabaseAdmin.from("projects").update({ manager_id: null }).eq("manager_id", id);
+    await supabaseAdmin.from("tasks").update({ manager_id: null }).eq("manager_id", id);
+    await supabaseAdmin.from("user_requests").update({ manager_id: null }).eq("manager_id", id);
+
+    // Delete profile record
+    const { error: profDelErr } = await supabaseAdmin
+      .from("profiles")
+      .delete()
+      .eq("id", id);
+
+    if (profDelErr) {
+      console.error("Delete manager profile error:", profDelErr);
+      return res.status(500).json({ success: false, message: profDelErr.message });
+    }
+
+    // Remove Supabase Auth user (ignore if already absent)
+    const { error: authDelErr } = await supabaseAdmin.auth.admin.deleteUser(id);
+    if (authDelErr) {
+      console.warn("Auth delete warning for manager:", authDelErr.message);
+    }
+
+    await supabaseAdmin.from("activity_logs").insert({
+      user_id: adminCheck.user.id,
+      action: "delete_manager",
+      description: `Admin deleted manager "${manager.name}" (${manager.email})`,
+    });
+
+    return res.json({
+      success: true,
+      message: "Record deleted successfully.",
+    });
+  } catch (error) {
+    console.error("Delete manager error:", error);
+    return res.status(500).json({ success: false, message: error.message });
+  }
+});
+
+/* =====================================================
+   ADMIN: DELETE CUSTOMER / USER (WITH SAFETY CHECKS)
+===================================================== */
+
+app.delete("/api/admin/users/:id", async (req, res) => {
+  try {
+    const adminCheck = await getAdminFromRequest(req);
+    if (adminCheck.error) {
+      return res.status(401).json({ success: false, message: adminCheck.error });
+    }
+
+    const { id } = req.params;
+
+    if (id === GUEST_USER_ID) {
+      return res.status(403).json({
+        success: false,
+        message: "The system Guest Client account cannot be deleted because public enquiries depend on it.",
+      });
+    }
+
+    if (id === adminCheck.user.id) {
+      return res.status(400).json({
+        success: false,
+        message: "You cannot delete your own account.",
+      });
+    }
+
+    const { data: userRec, error: fetchErr } = await supabaseAdmin
+      .from("profiles")
+      .select("id, name, email, role")
+      .eq("id", id)
+      .maybeSingle();
+
+    if (fetchErr) {
+      return res.status(500).json({ success: false, message: fetchErr.message });
+    }
+
+    if (!userRec) {
+      return res.status(404).json({ success: false, message: "User not found or already deleted." });
+    }
+
+    if (userRec.role === "admin") {
+      return res.status(403).json({
+        success: false,
+        message: "Administrator accounts cannot be deleted.",
+      });
+    }
+
+    // Safely detach relational rows
+    await supabaseAdmin.from("manager_users").delete().eq("user_id", id);
+    await supabaseAdmin.from("project_users").delete().eq("user_id", id);
+    await supabaseAdmin.from("tasks").update({ user_id: null }).eq("user_id", id);
+    await supabaseAdmin.from("activity_logs").update({ user_id: null }).eq("user_id", id);
+
+    // Delete profile
+    const { error: profDelErr } = await supabaseAdmin
+      .from("profiles")
+      .delete()
+      .eq("id", id);
+
+    if (profDelErr) {
+      console.error("Delete user profile error:", profDelErr);
+      return res.status(500).json({ success: false, message: profDelErr.message });
+    }
+
+    // Remove Supabase Auth user
+    const { error: authDelErr } = await supabaseAdmin.auth.admin.deleteUser(id);
+    if (authDelErr) {
+      console.warn("Auth delete warning for user:", authDelErr.message);
+    }
+
+    await supabaseAdmin.from("activity_logs").insert({
+      user_id: adminCheck.user.id,
+      action: "delete_user",
+      description: `Admin deleted user "${userRec.name}" (${userRec.email})`,
+    });
+
+    return res.json({
+      success: true,
+      message: "Record deleted successfully.",
+    });
+  } catch (error) {
+    console.error("Delete user error:", error);
+    return res.status(500).json({ success: false, message: error.message });
+  }
+});
+
+/* =====================================================
+   ADMIN: DELETE SERVICE (WITH DEPENDENCY UNLINKING)
+===================================================== */
+
+app.delete("/api/admin/services/:id", async (req, res) => {
+  try {
+    const adminCheck = await getAdminFromRequest(req);
+    if (adminCheck.error) {
+      return res.status(401).json({ success: false, message: adminCheck.error });
+    }
+
+    const { id } = req.params;
+
+    const { data: service, error: fetchErr } = await supabaseAdmin
+      .from("services")
+      .select("id, name")
+      .eq("id", id)
+      .maybeSingle();
+
+    if (fetchErr) {
+      return res.status(500).json({ success: false, message: fetchErr.message });
+    }
+
+    if (!service) {
+      return res.status(404).json({ success: false, message: "Service not found or already deleted." });
+    }
+
+    // Unlink foreign keys without deleting unrelated projects/requests/tasks
+    await supabaseAdmin.from("projects").update({ service_id: null }).eq("service_id", id);
+    await supabaseAdmin.from("tasks").update({ service_id: null }).eq("service_id", id);
+    await supabaseAdmin.from("user_requests").update({ service_id: null }).eq("service_id", id);
+    await supabaseAdmin.from("project_submissions").update({ service_id: null }).eq("service_id", id);
+
+    const { error: delErr } = await supabaseAdmin
+      .from("services")
+      .delete()
+      .eq("id", id);
+
+    if (delErr) {
+      console.error("Delete service error:", delErr);
+      return res.status(500).json({ success: false, message: delErr.message });
+    }
+
+    await supabaseAdmin.from("activity_logs").insert({
+      user_id: adminCheck.user.id,
+      action: "delete_service",
+      description: `Admin deleted service "${service.name}"`,
+    });
+
+    return res.json({
+      success: true,
+      message: "Record deleted successfully.",
+    });
+  } catch (error) {
+    console.error("Delete service error:", error);
+    return res.status(500).json({ success: false, message: error.message });
+  }
+});
+
+/* =====================================================
+   ADMIN: DELETE FILE (STORAGE + DATABASE)
+===================================================== */
+
+app.delete("/api/admin/files/:id", async (req, res) => {
+  try {
+    const adminCheck = await getAdminFromRequest(req);
+    if (adminCheck.error) {
+      return res.status(401).json({ success: false, message: adminCheck.error });
+    }
+
+    const { id } = req.params;
+
+    const { data: fileRec, error: fetchErr } = await supabaseAdmin
+      .from("files")
+      .select("id, file_name, file_path")
+      .eq("id", id)
+      .maybeSingle();
+
+    if (fetchErr) {
+      return res.status(500).json({ success: false, message: fetchErr.message });
+    }
+
+    if (!fileRec) {
+      return res.status(404).json({ success: false, message: "File not found or already deleted." });
+    }
+
+    // Remove from storage bucket (log warning if file already missing from bucket)
+    if (fileRec.file_path) {
+      const { error: storageErr } = await supabaseAdmin.storage
+        .from("phoenix-files")
+        .remove([fileRec.file_path]);
+      if (storageErr) {
+        console.warn("Storage delete warning:", storageErr.message);
+      }
+    }
+
+    const { error: dbDelErr } = await supabaseAdmin
+      .from("files")
+      .delete()
+      .eq("id", id);
+
+    if (dbDelErr) {
+      console.error("Delete file DB error:", dbDelErr);
+      return res.status(500).json({ success: false, message: dbDelErr.message });
+    }
+
+    await supabaseAdmin.from("activity_logs").insert({
+      user_id: adminCheck.user.id,
+      action: "delete_file",
+      description: `Admin deleted file "${fileRec.file_name}"`,
+    });
+
+    return res.json({
+      success: true,
+      message: "Record deleted successfully.",
+    });
+  } catch (error) {
+    console.error("Delete file error:", error);
+    return res.status(500).json({ success: false, message: error.message });
+  }
+});
+
+/* =====================================================
+   ADMIN: DELETE PROJECT SUBMISSION
+===================================================== */
+
+app.delete("/api/admin/submissions/:id", async (req, res) => {
+  try {
+    const adminCheck = await getAdminFromRequest(req);
+    if (adminCheck.error) {
+      return res.status(401).json({ success: false, message: adminCheck.error });
+    }
+
+    const { id } = req.params;
+
+    const { data: sub, error: fetchErr } = await supabaseAdmin
+      .from("project_submissions")
+      .select("id, title")
+      .eq("id", id)
+      .maybeSingle();
+
+    if (fetchErr) {
+      return res.status(500).json({ success: false, message: fetchErr.message });
+    }
+
+    if (!sub) {
+      return res.status(404).json({ success: false, message: "Submission not found or already deleted." });
+    }
+
+    await supabaseAdmin.from("submission_reviews").delete().eq("submission_id", id);
+    await supabaseAdmin.from("project_attachments").delete().eq("submission_id", id);
+
+    const { error: delErr } = await supabaseAdmin
+      .from("project_submissions")
+      .delete()
+      .eq("id", id);
+
+    if (delErr) {
+      return res.status(500).json({ success: false, message: delErr.message });
+    }
+
+    await supabaseAdmin.from("activity_logs").insert({
+      user_id: adminCheck.user.id,
+      action: "delete_submission",
+      description: `Admin deleted project submission "${sub.title}"`,
+    });
+
+    return res.json({
+      success: true,
+      message: "Record deleted successfully.",
+    });
+  } catch (error) {
+    console.error("Delete submission error:", error);
+    return res.status(500).json({ success: false, message: error.message });
+  }
+});
+
+/* =====================================================
+   ADMIN: DELETE ACTIVITY LOG / NOTIFICATION
+===================================================== */
+
+app.delete("/api/admin/activity-logs/:id", async (req, res) => {
+  try {
+    const adminCheck = await getAdminFromRequest(req);
+    if (adminCheck.error) {
+      return res.status(401).json({ success: false, message: adminCheck.error });
+    }
+
+    const { id } = req.params;
+
+    const { error: delErr } = await supabaseAdmin
+      .from("activity_logs")
+      .delete()
+      .eq("id", id);
+
+    if (delErr) {
+      return res.status(500).json({ success: false, message: delErr.message });
+    }
+
+    return res.json({
+      success: true,
+      message: "Record deleted successfully.",
+    });
+  } catch (error) {
+    console.error("Delete activity log error:", error);
     return res.status(500).json({ success: false, message: error.message });
   }
 });
